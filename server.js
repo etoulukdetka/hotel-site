@@ -4,8 +4,7 @@ const path = require("path");
 const math = require("./math");
 
 const app = express();
-const PORT = 3000;
-
+const PORT = process.env.PORT || 3000;
 const rooms = [
   { id: 1, name: "Стандарт", type: "standard", price: 3500, guests: 2, desc: "Уютный номер с видом на двор." },
   { id: 2, name: "Стандарт Twin", type: "standard", price: 3800, guests: 2, desc: "Две раздельные кровати." },
