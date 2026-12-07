@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гостиница «Ала-Тоо»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#">Ала-Тоо</a>
+    <nav>
+      <a href="#rooms">Номера</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#booking">Бронь</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 id="greeting">Добро пожаловать</h1>
+    <p id="hotelInfo"></p>
+    <div class="themes">
+      <span>Фон страницы:</span>
+      <button class="theme" data-color="#f5f7f9">Светлый</button>
+      <button class="theme" data-color="#dfe9f0">Голубой</button>
+      <button class="theme" data-color="#e3ece6">Зелёный</button>
+      <button id="randomBg">Случайный</button>
+    </div>
+  </section>
+
+  <main>
+    <section id="rooms">
+      <h2>Номера</h2>
+      <div class="filters">
+        <button class="filter active" data-type="all">Все</button>
+        <button class="filter" data-type="standard">Стандарт</button>
+        <button class="filter" data-type="comfort">Комфорт</button>
+        <button class="filter" data-type="lux">Люкс</button>
+      </div>
+      <div id="roomList" class="grid"></div>
+      <p id="roomsLoader" class="hint">Загрузка номеров...</p>
+      <button id="moreRooms">Показать ещё</button>
+    </section>
+
+    <section id="services">
+      <h2>Услуги</h2>
+      <ul id="serviceList" class="services"></ul>
+      <button id="toggleRules">Правила отеля</button>
+      <p id="rules" class="rules">Заезд после 14:00, выезд до 12:00. Курение в номерах запрещено. Домашние животные по согласованию.</p>
+    </section>
+
+    <section id="gallery">
+      <h2>Галерея</h2>
+      <p class="hint">Нажмите на фото: оно увеличится, остальные станут серыми.</p>
+      <div id="galleryBox" class="gallery"></div>
+    </section>
+
+    <section id="booking">
+      <h2>Бронирование</h2>
+      <div class="booking-wrap">
+        <div class="form">
+          <label>Имя <input id="guestNameInput" type="text" placeholder="Ваше имя"></label>
+          <label>Email <input id="email" type="text" placeholder="name@mail.com"></label>
+          <label>Возраст <input id="age" type="number" placeholder="18"></label>
+          <label>Номер <select id="roomSelect"></select></label>
+          <label>Ночей <input id="nights" type="number" value="1" min="1"></label>
+          <div class="counter">
+            <span>Гостей:</span>
+            <button id="guestMinus">−</button>
+            <b id="guestCount">1</b>
+            <button id="guestPlus">+</button>
+            <button id="guestReset" class="ghost">Сбросить</button>
+          </div>
+          <p id="calcResult" class="result"></p>
+          <p id="formError" class="error"></p>
+          <div class="row">
+            <button id="calcBtn">Рассчитать</button>
+            <button id="bookBtn" class="primary">Забронировать</button>
+          </div>
+        </div>
+        <div>
+          <h3>Мои брони</h3>
+          <ul id="bookingList" class="bookings"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2>Отзывы гостей</h2>
+      <div id="reviewList"></div>
+      <p id="reviewLoader" class="hint">Загрузка...</p>
+      <button id="moreReviews">Загрузить ещё</button>
+    </section>
+  </main>
+
+  <footer>Гостиница «Ала-Тоо», Бишкек. Учебный проект: JavaScript + Node.js + Express.</footer>
+</body>
+</html>
